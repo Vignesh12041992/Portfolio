@@ -175,3 +175,22 @@ main{position:relative;z-index:0}
   .pillars article,.pillars article+article{padding:1.5rem 0;border-left:0;border-top:1px solid var(--line)}
   .pillars article:first-child{border-top:0}
 }
+
+/* recent wins */
+.win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.win-grid article{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:10px;padding:1.4rem 1.3rem 1.5rem}
+.win-meta{font:500 .82rem var(--mono);color:var(--amber);margin:0 0 .7rem}
+.win-grid h3{font-size:1.25rem;margin:0 0 .7rem}
+.win-grid p:last-child{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+
+/* photo strip */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-top:2.4rem}
+.strip figure{margin:0;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);aspect-ratio:4/5;background:var(--surface)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.03);transition:transform .4s,filter .3s}
+.strip figure:hover img{transform:scale(1.04);filter:none}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:1.6rem .8rem .6rem;font:500 .8rem var(--mono);color:#fff;max-width:none;background:linear-gradient(transparent,rgba(5,10,8,.85))}
+@media (max-width:880px){
+  .win-grid{grid-template-columns:1fr}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.4rem}
+  .strip figure{flex:0 0 62%;scroll-snap-align:start}
+}
