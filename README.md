@@ -1,0 +1,56 @@
+# Vignesh S · Portfolio
+
+Personal portfolio of Vignesh S, Enterprise AI Platform & Solutions Architect based in Bengaluru, India.
+
+**Live site:** https://portfolio-self-rho-do15ore99t.vercel.app/
+
+## About this project
+
+A single-page, static website that presents my work history, a case study of the ARC feedback loop, recent certifications, projects and a downloadable resume. There is no framework and no build step: plain HTML and CSS, deployed on Vercel.
+
+## Project structure
+
+```
+.
+├── index.html              # All page content
+├── style.css               # All styling (design tokens at the top, in :root)
+├── contours.svg            # Topographic lines behind the hero
+├── vignesh.jpg             # Profile photo
+├── img/                    # Photos for the "Beyond work" section
+├── Vignesh_S_Resume.pdf    # File behind the "Download resume" buttons
+├── LICENSE
+└── .github/CODEOWNERS
+```
+
+## Run it locally
+
+No install is needed. Open `index.html` in a browser, or serve the folder:
+
+```bash
+npx serve .
+```
+
+## Updating content
+
+- **Text and sections:** edit `index.html`.
+- **Colours and fonts:** change the variables in `:root` at the top of `style.css`.
+- **Resume PDF:** replace `Vignesh_S_Resume.pdf` with the new file, keeping the same name.
+- **Photos:** add resized images (about 560 px wide) to `img/`. Remove location data (EXIF) before committing.
+
+## Deployment
+
+The repository is connected to Vercel. Every push to `main` deploys automatically, usually within a minute. Other branches get a preview URL.
+
+## Design notes
+
+- Dark pine background with an alpenglow orange accent, set in Manrope and IBM Plex Mono.
+- Respects `prefers-reduced-motion`, has visible keyboard focus and works down to phone widths.
+- The only motion on load is the request status in the hero.
+
+## Contributions
+
+This is a personal project and I am not accepting contributions, issues or pull requests.
+
+## License
+
+Copyright © 2026 Vignesh S. All rights reserved. See [LICENSE](LICENSE).
