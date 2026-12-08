@@ -21,6 +21,7 @@
   <a class="brand" href="#top" aria-label="Vignesh S, home">VS</a>
   <nav aria-label="Sections">
     <a href="#work">Work</a>
+    <a href="#arc">Case study</a>
     <a href="#controls">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
@@ -63,6 +64,16 @@
   <div><strong>SAFe</strong><span>certified Agile practitioner</span></div>
 </section>
 
+<section class="about" id="about" aria-labelledby="about-h">
+  <img src="vignesh.jpg" width="720" height="720" alt="Vignesh S smiling, arms crossed, in front of a Mercedes-Benz star" loading="lazy">
+  <div>
+    <h2 id="about-h">About</h2>
+    <p>I'm Vignesh, an architect based in Bengaluru, India. I started with Java and Spring for banking clients at Infosys, led teams at Accenture, and now own an enterprise AI platform at Mercedes-Benz Research and Development India.</p>
+    <p>I like turning a messy business process into a governed workflow that people can use without chasing anyone for approval. I also mentor engineers and write the architecture documentation that lets a team carry on without me.</p>
+    <p class="cta"><a class="btn btn-ghost" href="https://www.linkedin.com/in/vignesh-sekar-8b893391/" rel="noopener">LinkedIn</a><a class="btn btn-ghost" href="https://github.com/Vignesh12041992" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
 <section id="work">
   <h2>Work</h2>
 
@@ -91,7 +102,7 @@
 
       <h4>Agentic delivery and AI enablement</h4>
       <ul>
-        <li>Designed agentic delivery patterns: playbooks, validation harnesses, security-audit agents, billing-tag automation and the ARC feedback loop below.</li>
+        <li>Designed agentic delivery patterns: playbooks, validation harnesses, security-audit agents, billing-tag automation and the ARC feedback loop (case study below).</li>
         <li>Accelerated AI adoption through simpler onboarding, certification validation, training material, access-role audits and usage-tier design.</li>
       </ul>
 
@@ -108,25 +119,6 @@
           <li>Migrated applications from azurewebsites to the internal Azure platform and set up monitoring and alerting dashboards.</li>
         </ul>
       </details>
-
-      <figure class="flow" aria-labelledby="flowcap">
-        <svg viewBox="0 0 760 118" role="img" aria-label="Feedback loop: feedback, Jira, autonomous implementation, pull request review, test evidence, and back to feedback">
-          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-          <g class="nodes">
-            <g transform="translate(0,26)"><rect width="124" height="48" rx="6"/><text x="62" y="29">Feedback</text></g>
-            <g transform="translate(159,26)"><rect width="124" height="48" rx="6"/><text x="62" y="29">Jira</text></g>
-            <g transform="translate(318,26)"><rect width="124" height="48" rx="6" class="hot"/><text x="62" y="23">Autonomous</text><text x="62" y="39">implementation</text></g>
-            <g transform="translate(477,26)"><rect width="124" height="48" rx="6"/><text x="62" y="29">PR review</text></g>
-            <g transform="translate(636,26)"><rect width="124" height="48" rx="6"/><text x="62" y="29">Test evidence</text></g>
-          </g>
-          <g stroke="currentColor" fill="none" stroke-width="1.5">
-            <path d="M126 50H156" marker-end="url(#ah)"/><path d="M285 50H315" marker-end="url(#ah)"/>
-            <path d="M444 50H474" marker-end="url(#ah)"/><path d="M603 50H633" marker-end="url(#ah)"/>
-            <path class="loop" d="M698 78V102H62V78" marker-end="url(#ah)" stroke-dasharray="4 4"/>
-          </g>
-        </svg>
-        <figcaption id="flowcap">The ARC feedback loop: user feedback becomes a Jira ticket, an agent implements it, and the pull request arrives with review and test evidence attached.</figcaption>
-      </figure>
     </div>
   </article>
 
@@ -166,6 +158,29 @@
   </article>
 </section>
 
+<section id="arc" class="case">
+  <h2>Case study: the ARC feedback loop</h2>
+  <p class="case-sub">From a user's feedback to a tested change in production, with people only at the decision points.</p>
+
+  <div class="case-grid">
+    <div><h3>Problem</h3><p>Every change meant hand-offs: someone writes the ticket, a developer picks it up, someone reviews, someone deploys, someone tests, someone promotes it. The aim was to automate development and deployment to production with minimal intervention from users.</p></div>
+    <div><h3>Decision</h3><p>Use the ticket's status as the control signal. Feedback goes in through the platform UI and becomes a Jira ticket, or a GitHub issue when Jira isn't linked. A status change in Jira, or a tag on the issue, starts the AI tool (Devin). People stay in the loop where it matters: reviewing the pull request and merging the promotion.</p></div>
+    <div><h3>Result</h3><p>A repeatable path from feedback to production that works the same way whether a team uses Jira or GitHub. Each change arrives with its pull request, a full-flow test run and the supporting documents attached. I can share the numbers in an interview.</p></div>
+  </div>
+
+  <h3 class="flow-h">How a change travels</h3>
+  <ol class="pipe">
+    <li><span class="who person">Person</span><strong>Feedback</strong><p>A user submits a feature idea or a change in the platform UI.</p></li>
+    <li><span class="who auto">Automated</span><strong>Ticket</strong><p>A Jira ticket is created if Jira is linked, otherwise a GitHub issue.</p></li>
+    <li><span class="who auto">Automated</span><strong>Trigger</strong><p>A status change in Jira, or a tag on the GitHub issue, tells Devin to start.</p></li>
+    <li><span class="who ai">AI</span><strong>Build</strong><p>Devin works on the change, raises a pull request and assigns it for review.</p></li>
+    <li><span class="who person">Person</span><strong>Review</strong><p>A reviewer approves the pull request.</p></li>
+    <li><span class="who auto">Automated</span><strong>Deploy</strong><p>A GitHub workflow deploys the approved change.</p></li>
+    <li><span class="who ai">AI</span><strong>Test</strong><p>A second status change or tag starts testing. The whole flow is tested and the relevant documents are attached.</p></li>
+    <li><span class="who person">Person</span><strong>Promote</strong><p>A pull request moves the change to the next environment. After the merge, the GitHub workflow deploys it.</p></li>
+  </ol>
+</section>
+
 <section id="controls">
   <h2>Skills</h2>
   <dl class="skills">
@@ -199,11 +214,12 @@
   <p class="cta">
     <a class="btn" href="mailto:Vicky.pieter1992@gmail.com">Email Vignesh</a>
     <a class="btn btn-ghost" href="Vignesh_S_Resume.pdf" download>Download resume (PDF)</a>
-    <a class="btn btn-ghost" href="https://github.com/Vignesh12041992">GitHub</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/vignesh-sekar-8b893391/" rel="noopener">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://github.com/Vignesh12041992" rel="noopener">GitHub</a>
   </p>
 </section>
 
-<footer>© <span id="y">2026</span> Vignesh S</footer>
+<footer>© <span id="y">2026</span> Vignesh S, Bengaluru, India</footer>
 </main>
 
 <script>
