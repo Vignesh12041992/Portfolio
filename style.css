@@ -194,3 +194,7 @@ main{position:relative;z-index:0}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.4rem}
   .strip figure{flex:0 0 62%;scroll-snap-align:start}
 }
+
+/* target roles */
+.seeking{margin:1.6rem 0 0;padding:.7rem 1rem;border-left:3px solid var(--amber);background:var(--surface);border-radius:0 8px 8px 0;max-width:54ch;font-size:1rem}
+.seeking strong{color:var(--amber);margin-right:.4rem}
