@@ -198,3 +198,34 @@ main{position:relative;z-index:0}
 /* target roles */
 .seeking{margin:1.6rem 0 0;padding:.7rem 1rem;border-left:3px solid var(--amber);background:var(--surface);border-radius:0 8px 8px 0;max-width:54ch;font-size:1rem}
 .seeking strong{color:var(--amber);margin-right:.4rem}
+
+/* second case study */
+code{font:500 .9em var(--mono);background:var(--surface2);padding:.1em .35em;border-radius:4px}
+.case+.case{padding-top:1rem}
+.parts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.parts li{margin:0;max-width:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1rem 1.1rem}
+.parts strong{display:block;font:800 1rem var(--display);margin-bottom:.35rem}
+.parts span{color:var(--muted);font-size:.92rem;line-height:1.5;display:block}
+.decisions{border-top:1px solid var(--line)}
+.decisions>div{display:grid;grid-template-columns:1.1fr 1.5fr 1.1fr;gap:1.4rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.decisions strong{font-weight:700}
+.decisions span{color:var(--muted)}
+.decisions .d-head{padding:.7rem 0;font:500 .82rem var(--mono);color:var(--amber)}
+.decisions .d-head span{color:var(--amber)}
+.callout{margin-top:2.4rem;padding:1.5rem 1.6rem;border:1px solid var(--amber);border-radius:10px;background:var(--surface)}
+.callout h3{font:600 .9rem var(--mono);color:var(--amber);margin:0 0 .6rem}
+.callout p{margin:0;max-width:70ch}
+
+/* testimonial */
+.voice figure{margin:0;padding:0 0 0 1.6rem;border-left:4px solid var(--amber);max-width:62rem}
+.voice blockquote{margin:0}
+.voice blockquote p{font:600 clamp(1.2rem,2.2vw,1.55rem)/1.5 var(--display);letter-spacing:-.01em;margin:0}
+.voice figcaption{margin-top:1.3rem;color:var(--muted);font-size:.97rem;max-width:62ch}
+.voice figcaption strong{color:var(--text)}
+@media (max-width:880px){
+  .parts{grid-template-columns:repeat(2,1fr)}
+  .decisions .d-head{display:none}
+  .decisions>div{grid-template-columns:1fr;gap:.3rem}
+  .decisions span:nth-of-type(2)::before{content:"Rejected: ";color:var(--amber);font-family:var(--mono);font-size:.85rem}
+}
+@media (max-width:520px){.parts{grid-template-columns:1fr}}

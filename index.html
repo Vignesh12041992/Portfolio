@@ -29,7 +29,7 @@
   <nav aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#wins">Recent wins</a>
-    <a href="#arc">Case study</a>
+    <a href="#arc">Case studies</a>
     <a href="#controls">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
@@ -225,6 +225,55 @@
     <li><span class="who ai">AI</span><strong>Test</strong><p>A second status change or tag starts testing. The whole flow is tested and the relevant documents are attached.</p></li>
     <li><span class="who person">Person</span><strong>Promote</strong><p>A pull request moves the change to the next environment. After the merge, the GitHub workflow deploys it.</p></li>
   </ol>
+</section>
+
+<section id="harness" class="case">
+  <h2>Case study: a practice mode for the platform</h2>
+  <p class="case-sub">A safe way to run, test and onboard onto a production-grade app, packaged as a reusable skill so other repositories can follow the same recipe.</p>
+
+  <div class="case-grid">
+    <div><h3>Problem</h3><p>Running the app locally needed real access: a real login, a real org-chart lookup, real email and access to the AI vendor. Even starting it reached outside, because background jobs called external services at startup. Tests ran only on an in-memory SQLite database, and every test file faked the same services in its own way.</p></div>
+    <div><h3>Decision</h3><p>Build a practice mode behind one switch. One command starts the whole portal on a laptop, with a real database and stand-ins for login, the org-chart lookup and email. Nothing real is contacted. I wrote the general recipe as a skill, with this platform as the worked example.</p></div>
+    <div><h3>Result</h3><p>New developers and AI coding agents can run and test the app with no accounts or secrets. Onboarding is one <code>docker compose</code> command plus the front-end dev server. CI now proves the app against a real Postgres database, and it has already caught a production bug.</p></div>
+  </div>
+
+  <h3 class="flow-h">What the practice mode includes</h3>
+  <ul class="parts">
+    <li><strong>Fake logins</strong><span>Test users you switch between with one line in the browser console.</span></li>
+    <li><strong>Fake org-chart lookup</strong><span>A stand-in for the real lookup service.</span></li>
+    <li><strong>Captured email</strong><span>Messages go through the real send code and land in an outbox you can read.</span></li>
+    <li><strong>Quiet startup</strong><span>Background jobs stop calling external services.</span></li>
+    <li><strong>One-command stack</strong><span>The app and a real database start together.</span></li>
+    <li><strong>Seed script</strong><span>Sample data is created through the API.</span></li>
+    <li><strong>Shared test stubs</strong><span>One set of helpers replaces the per-file fakes.</span></li>
+    <li><strong>Two databases, one CI gate</strong><span>Tests run on in-memory SQLite and on real Postgres.</span></li>
+  </ul>
+
+  <h3 class="flow-h">Decisions, and what I rejected</h3>
+  <div class="decisions" role="table" aria-label="Design decisions">
+    <div role="row" class="d-head"><span role="columnheader">Decision</span><span role="columnheader">Why</span><span role="columnheader">Rejected</span></div>
+    <div role="row"><strong role="cell">One switch inside the existing login check</strong><span role="cell">The normal permission checks still run.</span><span role="cell">Skipping the security layer, or adding a second login path.</span></div>
+    <div role="row"><strong role="cell">Capture emails, don't silence them</strong><span role="cell">The email-building code still runs, and you can check what would have been sent.</span><span role="cell">A plain "don't send" flag.</span></div>
+    <div role="row"><strong role="cell">Test on real Postgres, not only fakes</strong><span role="cell">The bug below is the proof. SQLite behaviour stayed unchanged.</span><span role="cell">Trusting SQLite alone.</span></div>
+    <div role="row"><strong role="cell">Seed through the API</strong><span role="cell">Seeding follows the same rules as real use.</span><span role="cell">Raw SQL inserts.</span></div>
+    <div role="row"><strong role="cell">No effect when the switch is off</strong><span role="cell">Practice mode is off by default and a test checks it. The outbox endpoint returns 404 when it is off.</span><span role="cell">A mode that can leak into production.</span></div>
+    <div role="row"><strong role="cell">Be honest about the gaps</strong><span role="cell">Write calls to the AI vendor's enterprise system are deliberately not faked and still need a real API key.</span><span role="cell">Pretending the stand-ins cover everything.</span></div>
+  </div>
+
+  <aside class="callout">
+    <h3>The bug it caught</h3>
+    <p>An export filtered a JSON column with a text search. SQLite accepts that. Postgres, the production database, rejects it on that column type, so tests on SQLite alone hid the problem. The first Postgres run in CI caught it and the app was fixed.</p>
+  </aside>
+</section>
+
+<section id="voice" class="voice">
+  <h2>What a colleague says</h2>
+  <figure>
+    <blockquote>
+      <p>Vignesh has excellent architectural knowledge and outstanding team management skills. He is always supportive and approachable, encourages everyone to take ownership, and provides the freedom and flexibility to work independently. He has strong end-to-end knowledge of the project and provides the right guidance whenever needed. His leadership style creates a positive and collaborative work environment. It's great to work with him!</p>
+    </blockquote>
+    <figcaption><strong><a href="https://www.linkedin.com/in/neelmani-verma-748397179/" rel="noopener">Neelmani Verma</a></strong>, Full Stack Lead. Worked alongside Vignesh, who was senior to him but not his direct manager. <a href="https://www.linkedin.com/in/vignesh-sekar-8b893391/details/recommendations/?detailScreenTabIndex=2" rel="noopener">Read it on LinkedIn</a></figcaption>
+  </figure>
 </section>
 
 <section id="controls">
