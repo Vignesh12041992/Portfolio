@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Router live demo · Vignesh S</title>
+<meta name="description" content="Type a prompt and see which model tier Smart Router picks, and why. Runs in your browser with the project's own routing logic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1411'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23ff8a4c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/smart-router/demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Vignesh S, home">VS</a>
+  <nav aria-label="Pages">
+    <a href="/">Back to portfolio</a>
+    <a href="https://github.com/Vignesh12041992/smart-router" rel="noopener">Source on GitHub</a>
+  </nav>
+  <a class="btn btn-sm" href="/Vignesh_S_Resume.pdf" download>Download resume (PDF)</a>
+</header>
+
+<main id="main" class="demo">
+  <section class="demo-intro">
+    <p class="kicker">Live demo</p>
+    <h1>Smart Router</h1>
+    <p class="sub">It reads a prompt and picks the cheapest model that can handle it. Simple prompts go to small, fast models. Hard ones go to strong models. Type one below and watch it decide.</p>
+    <p class="honest"><strong>What runs here:</strong> the project's own routing code, in your browser, using its offline keyword engine. Nothing you type leaves this page. The optional AI engine and the live proxy for Claude Code need a local install, shown at the bottom.</p>
+  </section>
+
+  <section class="try" aria-labelledby="try-h">
+    <h2 id="try-h">Try a prompt</h2>
+    <label for="prompt" class="sr">Prompt</label>
+    <textarea id="prompt" rows="4" placeholder="Type a prompt, for example: fix this python bug in my function" spellcheck="false"></textarea>
+    <div class="examples" role="group" aria-label="Example prompts">
+      <button type="button" data-p="hey, thanks!">Greeting</button>
+      <button type="button" data-p="fix this typescript bug in my api function">Code fix</button>
+      <button type="button" data-p="prove this theorem step by step and derive the probability">Proof</button>
+      <button type="button" data-p="write an email that summarizes the report for my team">Writing</button>
+      <button type="button" data-p="what is the capital of France">No keywords</button>
+    </div>
+
+    <div id="out" class="out" aria-live="polite" hidden>
+      <div class="verdict">
+        <div class="v-main">
+          <p class="v-label">Tier</p>
+          <p id="tier" class="tier-chip"></p>
+        </div>
+        <div class="v-main">
+          <p class="v-label">Claude Code is sent to</p>
+          <p id="claude" class="v-model"></p>
+        </div>
+        <div class="v-main">
+          <p class="v-label">Local Ollama pick</p>
+          <p id="ollama" class="v-model"></p>
+          <p class="v-hint">If you have the default models installed</p>
+        </div>
+      </div>
+
+      <div class="meters">
+        <div>
+          <p class="v-label">Complexity <span id="scoreNum"></span> of 3</p>
+          <div class="bar"><span id="scoreBar"></span></div>
+        </div>
+        <div>
+          <p class="v-label">Confidence <span id="confNum"></span></p>
+          <div class="bar"><span id="confBar"></span></div>
+        </div>
+      </div>
+
+      <div class="why">
+        <h3>Why this tier</h3>
+        <p id="why"></p>
+        <ul id="counts" class="counts"></ul>
+        <p id="note" class="note" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="session" aria-labelledby="sess-h">
+    <h2 id="sess-h">Your session</h2>
+    <p class="sub">Each prompt you route is added here. In the real proxy every model receives the whole conversation, so switching models loses no context.</p>
+    <ol id="log" class="routed" aria-label="Routed prompts"></ol>
+    <p id="empty" class="empty">Nothing routed yet.</p>
+    <button type="button" id="clear" class="btn btn-ghost" hidden>Clear session</button>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">What it does for real</h2>
+    <ul>
+      <li><strong>Sits in front of your coding tool.</strong> Claude Code, Copilot, Devin and other tools talk to it as if it were the model provider.</li>
+      <li><strong>Keeps context when the model changes.</strong> The next model gets the whole conversation. Tools that send one message at a time get a built-in memory with a running summary.</li>
+      <li><strong>Fits each request to the model.</strong> It adjusts requests for Haiku, keeps one model per task, and ignores hidden context blocks when judging a prompt.</li>
+      <li><strong>Works offline.</strong> The keyword engine you are using here needs no download. An optional AI engine (Laya, about 2 GB) is more accurate.</li>
+    </ul>
+  </section>
+
+  <section class="run" aria-labelledby="run-h">
+    <h2 id="run-h">Run it on your machine</h2>
+    <p>Needs Node.js 20 or newer.</p>
+    <pre><code id="cmd">npm install -g https://github.com/Vignesh12041992/smart-router/tarball/main
+smart-router route "fix this python bug in my function"</code></pre>
+    <p class="cta">
+      <button type="button" id="copy" class="btn btn-ghost">Copy commands</button>
+      <a class="btn" href="https://github.com/Vignesh12041992/smart-router" rel="noopener">Read the README</a>
+    </p>
+  </section>
+
+  <footer>Routing logic copied from Smart Router (MIT) at commit 3ec2f66. © <span id="y">2026</span> Vignesh S</footer>
+</main>
+<script type="module" src="/smart-router/app.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

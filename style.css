@@ -229,3 +229,8 @@ code{font:500 .9em var(--mono);background:var(--surface2);padding:.1em .35em;bor
   .decisions span:nth-of-type(2)::before{content:"Rejected: ";color:var(--amber);font-family:var(--mono);font-size:.85rem}
 }
 @media (max-width:520px){.parts{grid-template-columns:1fr}}
+
+/* project card with a second link */
+.projects li.has-src{position:relative}
+.projects a.src{position:absolute;right:1.3rem;bottom:1.1rem;display:inline;height:auto;padding:0;background:none;border:0;font:500 .85rem var(--mono);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.projects a.src:hover{color:var(--amber);transform:none;border:0}

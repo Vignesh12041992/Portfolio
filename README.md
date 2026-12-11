@@ -14,6 +14,7 @@ A single-page, static website that presents my work history, a case study of the
 .
 ├── index.html              # All page content
 ├── style.css               # All styling (design tokens at the top, in :root)
+├── smart-router/           # Live demo page: index.html, app.js, engine.js, demo.css
 ├── contours.svg            # Topographic lines behind the hero
 ├── vignesh.jpg             # Profile photo
 ├── img/                    # Photos for the "Beyond work" section
@@ -22,6 +23,10 @@ A single-page, static website that presents my work history, a case study of the
 └── .github/CODEOWNERS
 ```
 
+## Smart Router demo
+
+`/smart-router/` runs the routing logic of my [Smart Router](https://github.com/Vignesh12041992/smart-router) project in the browser. `engine.js` is copied from that project (MIT, commit `3ec2f66`) and was checked against the original on 5,000 random prompts. There is no backend, no API key and no data leaves the page.
+
 ## Run it locally
 
 No install is needed. Open `index.html` in a browser, or serve the folder:
@@ -29,6 +34,8 @@ No install is needed. Open `index.html` in a browser, or serve the folder:
 ```bash
 npx serve .
 ```
+
+The demo page uses root-relative paths, so serve the folder rather than opening `smart-router/index.html` directly.
 
 ## Updating content
 
