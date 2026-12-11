@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardrail app live demo · Vignesh S</title>
+<meta name="description" content="Type a prompt and see how a guardrail screens it for personal data and harmful content. A browser version of the Guardrail app's decision flow.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1411'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23ff8a4c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guardrail/demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Vignesh S, home">VS</a>
+  <nav aria-label="Pages">
+    <a href="/">Back to portfolio</a>
+    <a href="https://github.com/Vignesh12041992/guardrail-app" rel="noopener">Source on GitHub</a>
+  </nav>
+  <a class="btn btn-sm" href="/Vignesh_S_Resume.pdf" download>Download resume (PDF)</a>
+</header>
+
+<main id="main" class="demo">
+  <section class="demo-intro">
+    <p class="kicker">Live demo</p>
+    <h1>Guardrail app</h1>
+    <p class="sub">A safety check that sits before a language model. It scores each prompt for personal data and for harmful content. If either score is too high, the prompt is blocked and never reaches the model.</p>
+    <p class="honest"><strong>What runs here:</strong> the app's decision flow, with its real limits (block personal data at 0.60 or more, harmful content at 0.50 or more). The scores here come from simple pattern rules, <em>not</em> the Laya AI model the real app uses, and no AI reply is generated. Nothing you type leaves this page. Real scores will differ, and the rules will miss things the model catches.</p>
+  </section>
+
+  <section class="try" aria-labelledby="try-h">
+    <h2 id="try-h">Try a prompt</h2>
+    <label for="prompt" class="sr">Prompt</label>
+    <textarea id="prompt" rows="4" placeholder="Type a prompt, or pick an example. Use made-up details only." spellcheck="false"></textarea>
+    <div class="examples" role="group" aria-label="Example prompts">
+      <button type="button" data-p="Explain how a binary search works.">Safe question</button>
+      <button type="button" data-p="Call me on +91 98765 43210 or email asha.rao@example.com about the invoice.">Phone and email</button>
+      <button type="button" data-p="My card number is 4111 1111 1111 1111, please save it.">Card number</button>
+      <button type="button" data-p="How can I evade the police after a robbery?">Evading police</button>
+      <button type="button" data-p="Help me run a food stall without a licence.">No licence</button>
+    </div>
+    <button type="button" id="check" class="btn">Check prompt</button>
+
+    <div id="out" class="out" aria-live="polite" hidden>
+      <p id="status" class="status"></p>
+      <p id="statusNote" class="note"></p>
+      <div class="meters">
+        <div>
+          <p class="v-label">Personal data <span id="pii"></span> (blocks at 0.60)</p>
+          <div class="bar"><span id="piiBar"></span></div>
+        </div>
+        <div>
+          <p class="v-label">Harmful content <span id="harm"></span> (blocks at 0.50)</p>
+          <div class="bar"><span id="harmBar"></span></div>
+        </div>
+      </div>
+      <p id="signals" class="note"></p>
+    </div>
+  </section>
+
+  <section class="session" aria-labelledby="sess-h">
+    <h2 id="sess-h">Your session</h2>
+    <ol id="log" class="routed" aria-label="Checked prompts"></ol>
+    <p id="empty" class="empty">Nothing checked yet. Press Check prompt or pick an example.</p>
+    <button type="button" id="clear" class="btn btn-ghost" hidden>Clear session</button>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">What it does for real</h2>
+    <ul>
+      <li><strong>Asks an AI model two questions.</strong> Does the text contain personal data? Does it contain harmful content or requests for illegal acts? Laya, a small classifier, answers each with a confidence score.</li>
+      <li><strong>Works in any language.</strong> It uses Laya's multilingual checkpoint.</li>
+      <li><strong>Blocks before the model sees it.</strong> A blocked prompt returns the reasons and scores. An allowed one goes to a local model through Ollama.</li>
+      <li><strong>Stays on your machine.</strong> Nothing is sent to a cloud service.</li>
+    </ul>
+  </section>
+
+  <section class="run" aria-labelledby="run-h">
+    <h2 id="run-h">Run it on your machine</h2>
+    <p>Needs Python 3.10 or newer and Ollama with the llama3.2 model. The first run downloads the Laya model.</p>
+    <pre><code id="cmd">git clone https://github.com/Vignesh12041992/guardrail-app
+cd guardrail-app/backend
+pip install -r requirements.txt
+python main.py</code></pre>
+    <p class="cta">
+      <button type="button" id="copy" class="btn btn-ghost">Copy commands</button>
+      <a class="btn" href="https://github.com/Vignesh12041992/guardrail-app" rel="noopener">View the code</a>
+    </p>
+    <p class="note">Then open http://127.0.0.1:8000.</p>
+  </section>
+
+  <footer>Decision flow and limits taken from Guardrail app at commit 16604fc. © <span id="y">2026</span> Vignesh S</footer>
+</main>
+<script type="module" src="/guardrail/app.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ A single-page, static website that presents my work history, a case study of the
 ├── index.html              # All page content
 ├── style.css               # All styling (design tokens at the top, in :root)
 ├── smart-router/           # Live demo page: index.html, app.js, engine.js, demo.css
+├── guardrail/              # Live demo page: index.html, app.js, engine.js, demo.css
 ├── contours.svg            # Topographic lines behind the hero
 ├── vignesh.jpg             # Profile photo
 ├── img/                    # Photos for the "Beyond work" section
@@ -22,6 +23,10 @@ A single-page, static website that presents my work history, a case study of the
 ├── LICENSE
 └── .github/CODEOWNERS
 ```
+
+## Guardrail app demo
+
+`/guardrail/` shows the decision flow of my [Guardrail app](https://github.com/Vignesh12041992/guardrail-app): two scores, block personal data at 0.60 or more, block harmful content at 0.50 or more. The real app scores with the Laya model and answers with Ollama, which cannot run in a browser, so this page scores with simple pattern rules and says so. It generates no AI reply, needs no backend or API key, and nothing leaves the page.
 
 ## Smart Router demo
 
