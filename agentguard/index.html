@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentGuard demo · Vignesh S</title>
+<meta name="description" content="See how AgentGuard lets an AI coding agent use a service without holding the real password. An in-browser simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1411'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23ff8a4c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guardrail/demo.css">
+<link rel="stylesheet" href="/agentguard/demo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Vignesh S, home">VS</a>
+  <nav aria-label="Pages">
+    <a href="/">Back to portfolio</a>
+    <a href="https://github.com/Vignesh12041992/agentguard" rel="noopener">Source on GitHub</a>
+  </nav>
+  <a class="btn btn-sm" href="/Vignesh_S_Resume.pdf" download>Download resume (PDF)</a>
+</header>
+
+<main id="main" class="demo">
+  <section class="demo-intro">
+    <p class="kicker">Demo</p>
+    <h1>AgentGuard</h1>
+    <p class="sub">AI coding agents need access to real services. AgentGuard sits between the agent and the outside world, so the agent works with a fake token and never holds the real one.</p>
+    <p class="honest"><strong>What runs here:</strong> a simulation. No request leaves this page and every key is fake. The command and file checks are the project's own rule code, compiled for the browser. The network steps imitate the real proxy. AgentGuard is an early open-source project built with AI help, not a finished security product.</p>
+  </section>
+
+  <section class="try" aria-labelledby="try-h">
+    <h2 id="try-h">Act as the agent</h2>
+    <div class="examples" role="group" aria-label="Things the agent can try">
+      <button type="button" data-scenario="github">Call GitHub</button>
+      <button type="button" data-scenario="unknown">Visit an unknown site</button>
+      <button type="button" data-scenario="bait">Leak the bait key</button>
+      <button type="button" data-scenario="delete">Delete a folder</button>
+      <button type="button" data-scenario="env">Read the .env file</button>
+      <button type="button" data-scenario="status">Check git status</button>
+    </div>
+    <form id="own" class="own">
+      <label for="command" class="sr">Your own shell command</label>
+      <input id="command" type="text" placeholder="Or type a shell command, e.g. git push --force" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn">Check command</button>
+    </form>
+
+    <div id="out" class="out" aria-live="polite" hidden>
+      <p id="status" class="status"></p>
+      <div class="ag-flow">
+        <div><p class="v-label">The agent tried</p><p id="sent" class="mono"></p></div>
+        <div><p class="v-label">AgentGuard</p><p id="guard"></p></div>
+        <div><p class="v-label">What got through</p><p id="received" class="mono"></p></div>
+      </div>
+    </div>
+    <button type="button" id="unlock" class="btn btn-ghost" hidden>Unlock, as the human</button>
+  </section>
+
+  <section class="session" aria-labelledby="sess-h">
+    <h2 id="sess-h">Your session</h2>
+    <ol id="log" class="routed" aria-label="Actions tried"></ol>
+    <p id="empty" class="empty">Nothing tried yet. Pick an action above.</p>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">What the real tool does, and does not</h2>
+    <ul>
+      <li><strong>Keeps the real token away from the agent.</strong> A local proxy swaps it in on the way out, only for its approved site, and removes it from replies.</li>
+      <li><strong>Limits where the agent can go.</strong> Sites that are not on the list are refused.</li>
+      <li><strong>Trips on bait.</strong> Sending a planted fake key locks all traffic until a person unlocks it.</li>
+      <li><strong>Checks actions first.</strong> A Claude Code hook blocks destructive commands and sensitive files.</li>
+      <li><strong>Can be bypassed on a normal desktop.</strong> A determined program can ignore the proxy. The Docker setup removes that route.</li>
+      <li><strong>Pattern checks have gaps.</strong> A script or an encoded command can slip past them.</li>
+    </ul>
+  </section>
+
+  <section class="run" aria-labelledby="run-h">
+    <h2 id="run-h">Run it on your machine</h2>
+    <p>Needs Git and Node.js 22.15 or newer.</p>
+    <pre><code id="cmd">git clone https://github.com/Vignesh12041992/agentguard
+cd agentguard
+npm install
+npm test</code></pre>
+    <p class="cta">
+      <button type="button" id="copy" class="btn btn-ghost">Copy commands</button>
+      <a class="btn" href="https://github.com/Vignesh12041992/agentguard" rel="noopener">View the code</a>
+    </p>
+  </section>
+
+  <footer>A personal open-source project. © 2026 Vignesh S</footer>
+</main>
+<script type="module" src="/agentguard/app.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
