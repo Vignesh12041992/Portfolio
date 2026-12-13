@@ -85,7 +85,7 @@ dt{font-weight:600}
 dd{margin:0;display:flex;flex-wrap:wrap;gap:.45rem}
 dd span{font-size:.9rem;padding:.2rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text)}
 
-.projects{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.projects{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
 .projects li{margin:0;max-width:none}
 .projects a{display:flex;flex-direction:column;height:100%;padding:1.3rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
 .projects a:hover{border-color:var(--amber);transform:translateY(-3px)}
