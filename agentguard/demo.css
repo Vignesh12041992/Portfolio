@@ -1,0 +1,11 @@
+/* On top of /guardrail/demo.css */
+.ag-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0 0}
+.ag-flow>div{min-width:0}
+.ag-flow p{margin:0;font-size:.95rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.ag-flow .mono{font:500 .85rem/1.6 var(--mono)}
+.own{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1.6rem}
+.own input{flex:1;min-width:14rem;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;font:400 .95rem var(--mono)}
+.own input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.demo .routed li{grid-template-columns:6.5rem 1fr}
+#unlock{margin-top:1rem}
+@media (max-width:720px){.ag-flow{grid-template-columns:1fr}.demo .routed li{grid-template-columns:1fr}}
